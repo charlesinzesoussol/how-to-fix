@@ -1,59 +1,94 @@
-### 🔄 Project Awareness & Context
-- **Always read `PLANNING.md`** at the start of a new conversation to understand the project's architecture, goals, style, and constraints.
-- **Check `TASK.md`** before starting a new task. If the task isn’t listed, add it with a brief description and today's date.
-- **Use consistent naming conventions, file structure, and architecture patterns** as described in `PLANNING.md`.
-- **Use venv_linux** (the virtual environment) whenever executing Python commands, including for unit tests.
+# Development Rules and Guidelines
 
-### 🧱 Code Structure & Modularity
-- **Never create a file longer than 500 lines of code.** If a file approaches this limit, refactor by splitting it into modules or helper files.
-- **Organize code into clearly separated modules**, grouped by feature or responsibility.
-  For agents this looks like:
-    - `agent.py` - Main agent definition and execution logic 
-    - `tools.py` - Tool functions used by the agent 
-    - `prompts.py` - System prompts
-- **Use clear, consistent imports** (prefer relative imports within packages).
-- **Use clear, consistent imports** (prefer relative imports within packages).
-- **Use python_dotenv and load_env()** for environment variables.
+## Core Principles
+- Only env file is `.env` - never commit this file
+- Never use any emojis in code, comments, or documentation
+- Always think thoroughly before executing any command or code
+- Focus only on the problem at hand - no hallucinations or assumptions
 
-### 🧪 Testing & Reliability
-- **Always create Pytest unit tests for new features** (functions, classes, routes, etc).
-- **After updating any logic**, check whether existing unit tests need to be updated. If so, do it.
-- **Tests should live in a `/tests` folder** mirroring the main app structure.
-  - Include at least:
-    - 1 test for expected use
-    - 1 edge case
-    - 1 failure case
+## React Native Development Guidelines
 
-### ✅ Task Completion
-- **Mark completed tasks in `TASK.md`** immediately after finishing them.
-- Add new sub-tasks or TODOs discovered during development to `TASK.md` under a “Discovered During Work” section.
+### Project Setup and Structure
+- Use Expo for React Native development unless bare workflow is specifically required
+- Follow React Native best practices for folder structure (components/, screens/, navigation/, services/, etc.)
+- Keep platform-specific code in `.ios.js` and `.android.js` files when needed
+- Use TypeScript for type safety throughout the application
 
-### 📎 Style & Conventions
-- **Use Python** as the primary language.
-- **Follow PEP8**, use type hints, and format with `black`.
-- **Use `pydantic` for data validation**.
-- Use `FastAPI` for APIs and `SQLAlchemy` or `SQLModel` for ORM if applicable.
-- Write **docstrings for every function** using the Google style:
-  ```python
-  def example():
-      """
-      Brief summary.
+### Convex Integration Rules
+- Store Convex deployment URL in `.env` as `EXPO_PUBLIC_CONVEX_URL`
+- Never hardcode Convex URLs or API keys in the codebase
+- Use ConvexProvider at the root of the app component tree
+- Implement proper error handling for all Convex queries and mutations
+- Use optimistic updates for better UX when appropriate
+- Cache Convex client properly to avoid unnecessary re-connections
 
-      Args:
-          param1 (type): Description.
+### Authentication with Convex
+- Implement auth flow using Convex's built-in authentication system
+- Store auth tokens securely using expo-secure-store or React Native Keychain
+- Never store sensitive auth data in AsyncStorage
+- Implement proper session management and token refresh logic
+- Handle auth state changes gracefully throughout the app
+- Use protected routes/screens that require authentication
+- Implement proper logout that clears all session data
 
-      Returns:
-          type: Description.
-      """
-  ```
+### State Management
+- Use Convex's reactive queries for real-time data synchronization
+- Avoid redundant state management libraries when Convex handles the data
+- Keep local state minimal - prefer Convex as single source of truth
+- Use React Context for non-Convex app-wide state if needed
 
-### 📚 Documentation & Explainability
-- **Update `README.md`** when new features are added, dependencies change, or setup steps are modified.
-- **Comment non-obvious code** and ensure everything is understandable to a mid-level developer.
-- When writing complex logic, **add an inline `# Reason:` comment** explaining the why, not just the what.
+### Performance Optimization
+- Implement proper loading states for all Convex operations
+- Use React.memo and useMemo for expensive computations
+- Lazy load screens and components where appropriate
+- Optimize images with proper sizing and caching
+- Minimize bundle size by avoiding unnecessary dependencies
 
-### 🧠 AI Behavior Rules
-- **Never assume missing context. Ask questions if uncertain.**
-- **Never hallucinate libraries or functions** – only use known, verified Python packages.
-- **Always confirm file paths and module names** exist before referencing them in code or tests.
-- **Never delete or overwrite existing code** unless explicitly instructed to or if part of a task from `TASK.md`.
+### Error Handling
+- Implement comprehensive error boundaries
+- Provide user-friendly error messages
+- Log errors appropriately for debugging (but never log sensitive data)
+- Handle network connectivity issues gracefully
+- Implement retry logic for failed Convex operations
+
+### Security Best Practices
+- Validate all user inputs on both client and Convex backend
+- Implement proper role-based access control in Convex functions
+- Never expose sensitive operations directly to the client
+- Use Convex schema validation for data integrity
+- Sanitize data before displaying to prevent XSS attacks
+- Enable certificate pinning for production apps
+
+### Testing Requirements
+- Write unit tests for utility functions and business logic
+- Test Convex functions independently
+- Implement integration tests for auth flows
+- Test on both iOS and Android platforms
+- Test offline scenarios and error states
+- Use Detox or similar for E2E testing
+
+### Code Quality Standards
+- Follow ESLint and Prettier configurations consistently
+- Use meaningful variable and function names
+- Keep components small and focused (single responsibility)
+- Document complex logic with clear comments
+- Avoid magic numbers - use constants
+- Handle all promise rejections
+- Use proper TypeScript types - avoid 'any'
+
+### Development Workflow
+- Test on real devices, not just simulators
+- Check for memory leaks regularly
+- Monitor bundle size and app performance
+- Use feature flags for gradual rollouts
+- Implement proper CI/CD pipeline
+- Version the app properly following semantic versioning
+
+### Convex-Specific Best Practices
+- Design schema with proper indexes for query performance
+- Use Convex transactions for atomic operations
+- Implement proper pagination for large datasets
+- Use Convex scheduled functions for background tasks
+- Leverage Convex's file storage for media handling
+- Monitor Convex function execution times
+- Implement proper rate limiting where needed

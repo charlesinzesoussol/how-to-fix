@@ -40,16 +40,6 @@ Using PRPs/templates/prp_base.md as template:
 - Include error handling strategy
 - list tasks to be completed to fullfill the PRP in the order they should be completed
 
-### Validation Gates (Must be Executable) eg for python
-```bash
-# Syntax/Style
-ruff check --fix && mypy .
-
-# Unit Tests
-uv run pytest tests/ -v
-
-```
-
 *** CRITICAL AFTER YOU ARE DONE RESEARCHING AND EXPLORING THE CODEBASE BEFORE YOU START WRITING THE PRP ***
 
 *** ULTRATHINK ABOUT THE PRP AND PLAN YOUR APPROACH THEN START WRITING THE PRP ***

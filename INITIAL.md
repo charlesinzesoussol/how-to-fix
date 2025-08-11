@@ -1,15 +1,12 @@
-## FEATURE:
+Login with clerk https://clerk.com/docs/quickstarts/expo, https://clerk.com/expo-authentication
 
-[Insert your feature here]
+Profile tab : clerk account https://clerk.com/blog/using-clerk-in-a-react-native-app
 
-## EXAMPLES:
+Fix tab : 
+- 1 input centered on top  ; placeholder "Fix"
+- user can search what to fix or take a picture with icon photo
+- picture will be a FREE ai recognition patern and recognise the object
+- from the text OR the image, in the above, show a list of all related searches assosiated with that item and keyword HOW TO FIX
+- can be youtube searchd tiktok videos any content related, give 10 choices, infinite scroll
 
-[Provide and explain examples that you have in the `examples/` folder]
-
-## DOCUMENTATION:
-
-[List out any documentation (web pages, sources for an MCP server like Crawl4AI RAG, etc.) that will need to be referenced during development]
-
-## OTHER CONSIDERATIONS:
-
-[Any other considerations or specific requirements - great place to include gotchas that you see AI coding assistants miss with your projects a lot]
+APP HAS TO BE FREE
